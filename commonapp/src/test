@@ -1,0 +1,30 @@
+const [selectedcat,setselectedcat]=useState("all");
+  const [selectedCard,setSelectedCard]=useState(null);
+  const cardData=[
+    {title:"learn react",description:"understand components and hooks",category:"learn"},
+    {title:"Build projects",description:"practice by building real apps",category:"practice"},
+    {title:"Get job ready",description:"prepare for interviews",category:"career"},
+    {title:"5Dsa",description:"practice DSA",category:"practice"}
+  ];
+  function handleCardClick(card){
+    setSelectedCard(card);
+  }
+  function handleCategorychange(category){
+    setselectedcat(category);
+    setSelectedCard(null);
+  }
+  const filteredcards=selectedcat==="all"?cardData:cardData.filter(card=>card.category===selectedcat);
+  return(
+    <div>
+      <Navbar/>
+      <div>
+        <Sidebar onCategorychange={handleCategorychange}/>
+        <Mainplace cards={filteredcards} onCardClick={handleCardClick}/>
+      </div>
+      {selectedCard && (<p>
+        Selected:<strong>
+          {selectedCard.title}
+        </strong>
+      </p>)}
+      <Footer/>
+    </div>
